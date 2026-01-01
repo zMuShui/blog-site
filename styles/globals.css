@@ -24,3 +24,99 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 渐入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotate, 0deg)); /* 用变量接收旋转角度 */
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 强化Markdown标题层级样式 */
+.prose {
+  @apply text-gray-800 leading-relaxed;
+}
+
+/* 一级标题（#） */
+.prose h1 {
+  @apply text-3xl md:text-4xl font-bold text-gray-900 mt-10 mb-6 border-b-2 border-gray-200 pb-2;
+}
+
+/* 二级标题（##） */
+.prose h2 {
+  @apply text-2xl md:text-3xl font-bold text-gray-800 mt-8 mb-5 border-b border-gray-100 pb-1;
+}
+
+/* 三级标题（###） */
+.prose h3 {
+  @apply text-xl md:text-2xl font-bold text-gray-800 mt-7 mb-4;
+}
+
+/* 四级标题（####）及以下 */
+.prose h4, .prose h5, .prose h6 {
+  @apply text-lg md:text-xl font-semibold text-gray-800 mt-6 mb-3;
+}
+
+/* 其他Markdown元素样式补充 */
+.prose p {
+  @apply my-4;
+}
+.prose img {
+  @apply my-8 rounded-lg shadow-md w-full h-auto;
+}
+.prose ul, .prose ol {
+  @apply my-5 pl-6;
+}
+.prose li {
+  @apply my-2;
+}
+.prose code {
+  @apply bg-gray-100 px-1.5 py-0.5 rounded text-red-600;
+}
+.prose pre {
+  @apply bg-gray-100 p-4 rounded-lg my-5 overflow-x-auto;
+}
+.prose blockquote {
+  @apply border-l-4 border-blue-500 pl-4 italic text-gray-700 my-6;
+}
+/* MathJax公式样式 */
+mjx-container {
+  display: inline-block !important;
+  visibility: visible !important;
+  height: auto !important;
+  margin: 0 0.15em !important;
+}
+
+mjx-container[display="true"] {
+  display: block !important;
+  text-align: center !important;
+  margin: 1em 0 !important;
+  overflow-x: auto !important;
+}
+
+mjx-container[display="true"] > svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* 数学公式容器样式 */
+.math-display {
+  margin: 1em 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* 确保公式在段落中正确显示 */
+p mjx-container {
+  display: inline-block;
+  vertical-align: middle;
+}
